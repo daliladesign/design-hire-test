@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hiring pipeline · Design Hire</title>
+  <meta name="description" content="Follow candidates from application to hire, filter by design role and location, and update each hiring stage.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('dh-theme') || 'light' } catch {}</script>
+  <script defer src="icons.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to candidates</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#pipeline" aria-label="Design Hire home"><img src="assets/mark.svg" alt="" width="40" height="40">Design Hire</a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#pipeline"><span data-icon="kanban"></span>Pipeline</a>
+        <a href="#candidates"><span data-icon="users"></span>Candidates</a>
+        <a href="#jobs"><span data-icon="briefcase"></span>Jobs</a>
+      </nav>
+      <div class="account">
+        <button class="square help" data-action="help" aria-label="Pipeline help" title="Pipeline help"><span data-icon="help-circle"></span></button>
+        <button class="square notices" data-action="notices" aria-expanded="false" aria-label="Notifications" title="Notifications"><span data-icon="bell"></span></button>
+        <span class="separator"></span>
+        <button class="account-button" data-action="account" aria-expanded="false" aria-label="Account and appearance">
+          <img class="avatar" src="assets/person-13.jpg" width="40" height="40" alt="">
+          <span data-icon="chevron-down"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="heading">
+      <div class="title-line"><h1>Hiring pipeline</h1><span class="total" aria-live="polite"></span></div>
+      <button data-action="add" class="button primary"><span data-icon="plus"></span>Add candidate</button>
+    </div>
+    <div class="toolbar">
+      <div class="search">
+        <span data-icon="search"></span>
+        <input type="search" id="search" autocomplete="off" placeholder="Search candidates" aria-label="Search candidates">
+        <button class="square small" id="clear-search" data-action="clear-search" aria-label="Clear search" hidden><span data-icon="x"></span></button>
+      </div>
+      <div class="filters">
+        <button class="button filter" data-action="role" aria-expanded="false" aria-controls="popover">
+          <span data-icon="briefcase"></span><span class="selection">All roles</span><span data-icon="chevron-down"></span>
+        </button>
+        <button class="button filter" data-action="location" aria-expanded="false" aria-controls="popover">
+          <span data-icon="map-pin"></span><span class="selection">All locations</span><span data-icon="chevron-down"></span>
+        </button>
+        <button class="link-button clear-filters" data-action="reset" hidden>Clear filters</button>
+      </div>
+      <div class="view-toggle" role="group" aria-label="Pipeline view">
+        <button data-action="board" aria-pressed="true" aria-label="Board view" title="Board view"><span data-icon="board"></span><span class="vlabel">Board</span></button>
+        <button data-action="list" aria-pressed="false" aria-label="List view" title="List view"><span data-icon="list"></span><span class="vlabel">List</span></button>
+      </div>
+    </div>
+    <section id="results" aria-label="Candidate pipeline"></section>
+  </main>
+  <div id="popover" hidden></div>
+  <dialog id="panel" aria-labelledby="panel-title"></dialog>
+  <div class="toast" role="status" hidden></div>
+  <div class="sr" id="live" role="status"></div>
+</body>
+</html>
