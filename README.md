@@ -11,6 +11,4 @@ The app starts with fictional profiles. Edits are stored in the browser. Keep re
 
 ## Publishing
 
-Push or merge changes to `main` under `dist/`. The private Design Hire Site checks that folder hourly. It publishes the latest snapshot when the files have changed, so several commits may ship together. Documentation changes outside `dist/` do not trigger a release.
-
-The publishing task validates the HTML entry point and JavaScript syntax before uploading. If a check fails, fix the affected files on `main`. To roll back a release, revert the relevant commit on GitHub. The private Site keeps its hosting configuration and deployment credentials separate from this repository.
+Publishing is manual. The private Design Hire Site uses the files in `dist/` on `main`. Pushing to GitHub alone leaves the live Site unchanged.
